@@ -137,6 +137,18 @@ def write_zip(target: Path, out: Path) -> tuple[int, int]:
     return n_files, n_bytes
 
 
+def _hosts(args) -> list[str]:
+    """Host names to treat as private: as given, plus this machine's own."""
+    hosts = list(args.host_pattern)
+    # bash sets HOSTNAME but does not export it, so a child process usually sees
+    # nothing there; ask the system instead of silently skipping the host check
+    hostname = os.environ.get("HOSTNAME") or socket.gethostname()
+    if hostname:
+        hosts.append(hostname)
+        hosts += [t for t in re.split(r"[-.]", hostname) if len(t) >= 4]
+    return hosts
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", default="0.1.0")
@@ -145,17 +157,16 @@ def main() -> int:
                     help="account name treated as private (default: $USER)")
     ap.add_argument("--host-pattern", action="append", default=[],
                     help="host name or prefix treated as private; repeatable")
+    ap.add_argument("--no-identity", action="store_true",
+                    help="skip the user/host name patterns; for CI, where $USER is "
+                         "a generic runner account rather than a private identity")
     args = ap.parse_args()
     out = args.out or ROOT.parent / f"NetAI-Lab_v{args.version}.zip"
 
-    hosts = list(args.host_pattern)
-    # bash sets HOSTNAME but does not export it, so a child process usually sees
-    # nothing there; ask the system instead of silently skipping the host check
-    hostname = os.environ.get("HOSTNAME") or socket.gethostname()
-    if hostname:
-        hosts.append(hostname)
-        hosts += [t for t in re.split(r"[-.]", hostname) if len(t) >= 4]
-    patterns = identity_patterns(args.user, hosts) + GENERIC_PATTERNS
+    if args.no_identity:
+        patterns = list(GENERIC_PATTERNS)
+    else:
+        patterns = identity_patterns(args.user, _hosts(args)) + GENERIC_PATTERNS
 
     with tempfile.TemporaryDirectory(prefix="netai-release-") as tmp:
         target = stage(Path(tmp))

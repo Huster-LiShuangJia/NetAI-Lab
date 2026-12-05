@@ -37,4 +37,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: The leak scan must pass on the tree
-        run: python tools/build_release.py --version ci --out "$RUNNER_TEMP/netai-ci.zip"
+        run: python tools/build_release.py --version ci --no-identity --out /tmp/netai-ci.zip

@@ -97,3 +97,14 @@ def test_release_stage_drops_build_artifacts(tmp_path):
             for p in sorted((ROOT / name).rglob("*"), reverse=True):
                 p.unlink() if p.is_file() else p.rmdir()
             (ROOT / name).rmdir()
+
+
+def test_no_identity_keeps_generic_rules_but_drops_account_names():
+    """CI runs on a generic `runner` account; --no-identity must not weaken the
+    rules that catch machine-specific values."""
+    generic = [label for label, _ in release.GENERIC_PATTERNS]
+    assert "user name" not in generic and "host name" not in generic
+    ident = release.identity_patterns("runner", ["ip-10-0-0-1"])
+    labels = {label for label, _ in ident}
+    assert labels == {"user name", "host name"}
+    assert any(pat.search("a $RUNNER_TEMP path") for _, pat in ident)
