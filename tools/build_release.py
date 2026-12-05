@@ -35,6 +35,14 @@ EXCLUDE_DIR_SUFFIXES = (".egg-info",)
 EXCLUDE_PREFIXES = ("data/external", "figures/private")
 EXCLUDE_FILES = {"scripts/e1.env", ".DS_Store", "coverage.xml"}
 
+# The release is the experiment code and its figures, never a write-up. A report
+# kept beside the code (report/, sections/*.tex, a compiled main.pdf) must not
+# reach the public package even if someone copies it into this directory later.
+FORBIDDEN_SUFFIXES = {".tex", ".docx", ".doc", ".odt", ".rtf", ".bib"}
+FORBIDDEN_DIR_NAMES = {"report", "sections", "report_private", "paper"}
+# PDFs are legitimate only as published figures
+ALLOWED_PDF_PREFIXES = ("figures/", "assets/")
+
 TEXT_SUFFIXES = {
     ".csv", ".json", ".log", ".txt", ".md", ".py", ".toml",
     ".cfg", ".example", ".yml", ".yaml", ".tex", ".html",
@@ -123,6 +131,27 @@ def scan(target: Path, patterns: list[tuple[str, re.Pattern]]) -> list[tuple[str
     return hits
 
 
+def provenance_violations(target: Path) -> list[str]:
+    """Files that must never be published: document sources, stray PDFs.
+
+    The package ships code, data and figures. A LaTeX source or a compiled
+    report next to them is a sign that private write-up material was copied
+    into the release tree, so refuse rather than guess.
+    """
+    bad = []
+    for path in sorted(target.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(target).as_posix()
+        if path.suffix.lower() in FORBIDDEN_SUFFIXES:
+            bad.append(f"{rel}: document source")
+        elif any(part in FORBIDDEN_DIR_NAMES for part in path.relative_to(target).parts[:-1]):
+            bad.append(f"{rel}: inside a write-up directory")
+        elif path.suffix.lower() == ".pdf" and not rel.startswith(ALLOWED_PDF_PREFIXES):
+            bad.append(f"{rel}: PDF outside figures/ or assets/")
+    return bad
+
+
 def write_zip(target: Path, out: Path) -> tuple[int, int]:
     n_files = 0
     n_bytes = 0
@@ -171,14 +200,20 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="netai-release-") as tmp:
         target = stage(Path(tmp))
         scrub(target)
+        stray = provenance_violations(target)
         hits = scan(target, patterns)
         dropped = sorted(EXCLUDE_FILES)
         print(f"staged {sum(1 for p in target.rglob('*') if p.is_file())} files; "
               f"excluded {', '.join(dropped)}")
+        if stray:
+            print(f"REFUSING to build: {len(stray)} write-up files in the tree", file=sys.stderr)
+            for item in stray[:20]:
+                print(f"  {item}", file=sys.stderr)
         if hits:
             print(f"REFUSING to build: {len(hits)} private-looking values survived", file=sys.stderr)
             for rel, lineno, label, value in hits[:20]:
                 print(f"  {rel}:{lineno}: {label}: {value}", file=sys.stderr)
+        if stray or hits:
             return 1
         n_files, n_bytes = write_zip(target, out)
 

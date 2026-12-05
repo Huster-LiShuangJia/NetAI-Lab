@@ -108,3 +108,26 @@ def test_no_identity_keeps_generic_rules_but_drops_account_names():
     labels = {label for label, _ in ident}
     assert labels == {"user name", "host name"}
     assert any(pat.search("a $RUNNER_TEMP path") for _, pat in ident)
+
+
+def test_release_refuses_write_up_files(tmp_path):
+    """A LaTeX source copied into the tree must stop the release: the public
+    package is code and figures, never the report itself."""
+    staged = tmp_path / "staged"
+    staged.mkdir()
+    (staged / "main.tex").write_text("\\documentclass{ctexart}\n")
+    (staged / "report").mkdir()
+    (staged / "report" / "notes.md").write_text("draft\n")
+    (staged / "figures").mkdir()
+    (staged / "figures" / "fig_e1.pdf").write_bytes(b"%PDF-1.4\n")
+    (staged / "loose.pdf").write_bytes(b"%PDF-1.4\n")
+    bad = release.provenance_violations(staged)
+    assert any("main.tex" in b and "document source" in b for b in bad), bad
+    assert any("report/notes.md" in b and "write-up directory" in b for b in bad), bad
+    assert any("loose.pdf" in b and "outside figures/" in b for b in bad), bad
+    assert not any("figures/fig_e1.pdf" in b for b in bad), bad
+
+
+def test_release_tree_itself_has_no_write_up_files():
+    """Whatever is in the repository right now must pass the same rule."""
+    assert release.provenance_violations(ROOT) == []
