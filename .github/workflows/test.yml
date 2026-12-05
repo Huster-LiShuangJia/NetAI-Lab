@@ -24,7 +24,7 @@ jobs:
           pip install -e ".[test]"
       - name: Test
         run: python -m pytest -q
-      - name: Figures render (no fonts: must still exit 0)
+      - name: Figures render without fonts
         run: |
           python scripts/run_e5_scaling.py
           python scripts/run_e3_ecmp.py
