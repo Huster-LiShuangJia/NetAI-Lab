@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+data/external/
+.pytest_cache/
+*.egg-info/
+scripts/e1.env
+build/
+dist/
+.ruff_cache/
+htmlcov/
+coverage.xml
+fonts/
+.ipynb_checkpoints/
+.NetAI-Lab/

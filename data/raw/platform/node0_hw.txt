@@ -1,0 +1,24 @@
+index, name, memory.total [MiB], pcie.link.gen.max, pcie.link.width.max
+0, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+1, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+2, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+3, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+4, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+5, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+6, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+7, NVIDIA RTX 6000D, 85651 MiB, 5, 16
+
+mlx5_0 rate=400 Gb/sec (4X NDR) link_layer=Ethernet fw=<hidden> gid3_type=RoCE v2
+mlx5_1 rate=400 Gb/sec (4X NDR) link_layer=Ethernet fw=<hidden> gid3_type=RoCE v2
+mlx5_2 rate=400 Gb/sec (4X NDR) link_layer=Ethernet fw=<hidden> gid3_type=RoCE v2
+mlx5_3 rate=400 Gb/sec (4X NDR) link_layer=Ethernet fw=<hidden> gid3_type=RoCE v2
+
+Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+Transmit Hash Policy: layer2+3 (2)
+Speed: 25000 Mbps
+Speed: 25000 Mbps
+
+Model name:                              AMD EPYC 9575F 64-Core Processor
+Socket(s):                               2
+NUMA node(s):                            2
+5.15.0-187-generic

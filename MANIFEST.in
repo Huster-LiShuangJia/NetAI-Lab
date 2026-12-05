@@ -1,0 +1,8 @@
+graft scripts
+graft tools
+graft tests
+graft assets
+graft data
+graft figures
+prune data/external
+global-exclude __pycache__/* *.pyc .DS_Store

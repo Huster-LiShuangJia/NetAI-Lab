@@ -1,0 +1,33 @@
+{
+  "op": "all_to_all",
+  "world_size": 2,
+  "dtype": "float32",
+  "label": "a2a_qps4",
+  "time_utc": "2026-12-03T22:38:14+00:00",
+  "torch": "2.10.0+cu130",
+  "nccl": "2.28.9",
+  "cuda": "13.0",
+  "python": "3.11.16",
+  "nccl_env": {
+    "NCCL_IB_HCA": "=mlx5_1",
+    "NCCL_SOCKET_IFNAME": "<iface>",
+    "NCCL_IB_GID_INDEX": "3",
+    "NCCL_DEBUG": "INFO",
+    "NCCL_DEBUG_SUBSYS": "INIT,NET",
+    "NCCL_IB_QPS_PER_CONNECTION": "4"
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "host": "node0",
+      "gpu": "NVIDIA RTX 6000D",
+      "cuda_visible_devices": "GPU-0"
+    },
+    {
+      "rank": 1,
+      "host": "node1",
+      "gpu": "NVIDIA RTX 6000D",
+      "cuda_visible_devices": "GPU-1"
+    }
+  ]
+}

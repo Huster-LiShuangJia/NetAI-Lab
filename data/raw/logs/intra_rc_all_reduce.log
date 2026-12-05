@@ -1,0 +1,109 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+node1:3292567:3292567 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+node1:3292567:3292567 [0] NCCL INFO Bootstrap: Using <iface>:x.x.x.x<0>
+node1:3292567:3292567 [0] NCCL INFO cudaDriverVersion 13000
+node1:3292567:3292567 [0] NCCL INFO NCCL version 2.28.9+cuda13.0
+node1:3292567:3292567 [0] NCCL INFO Comm config Blocking set to 1
+node1:3292568:3292568 [1] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+node1:3292568:3292568 [1] NCCL INFO cudaDriverVersion 13000
+node1:3292568:3292568 [1] NCCL INFO Bootstrap: Using <iface>:x.x.x.x<0>
+node1:3292568:3292568 [1] NCCL INFO NCCL version 2.28.9+cuda13.0
+node1:3292568:3292568 [1] NCCL INFO Comm config Blocking set to 1
+node1:3292567:3292567 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+node1:3292567:3292567 [0] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [RO]; OOB <iface>:x.x.x.x<0>
+node1:3292567:3292567 [0] NCCL INFO Initialized NET plugin IB
+node1:3292567:3292567 [0] NCCL INFO Assigned NET plugin IB to comm
+node1:3292567:3292567 [0] NCCL INFO Assigned GIN plugin GIN_IB_GDAKI to comm
+node1:3292567:3292567 [0] NCCL INFO Using network IB
+node1:3292567:3292567 [0] NCCL INFO DMA-BUF is available on GPU device 0
+node1:3292567:3292567 [0] NCCL INFO ncclCommInitRankConfig comm 0x6519049fb360 rank 0 nranks 2 cudaDev 0 nvmlDev 5 busId 85000 commId 0x674acb94f2cfbb13 - Init START
+node1:3292568:3292568 [1] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+node1:3292568:3292568 [1] NCCL INFO NET/IB : Using [0]mlx5_0:1/RoCE [1]mlx5_1:1/RoCE [2]mlx5_2:1/RoCE [3]mlx5_3:1/RoCE [RO]; OOB <iface>:x.x.x.x<0>
+node1:3292568:3292568 [1] NCCL INFO Initialized NET plugin IB
+node1:3292568:3292568 [1] NCCL INFO Assigned NET plugin IB to comm
+node1:3292568:3292568 [1] NCCL INFO Assigned GIN plugin GIN_IB_GDAKI to comm
+node1:3292568:3292568 [1] NCCL INFO Using network IB
+node1:3292568:3292568 [1] NCCL INFO DMA-BUF is available on GPU device 1
+node1:3292568:3292568 [1] NCCL INFO ncclCommInitRankConfig comm 0x577c44768c60 rank 1 nranks 2 cudaDev 1 nvmlDev 7 busId f4000 commId 0x674acb94f2cfbb13 - Init START
+node1:3292568:3292568 [1] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+node1:3292567:3292567 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+node1:3292568:3292568 [1] NCCL INFO Bootstrap timings total 0.000663 (create 0.000033, send 0.000125, recv 0.000231, ring 0.000072, delay 0.000000)
+node1:3292567:3292567 [0] NCCL INFO Bootstrap timings total 0.030679 (create 0.000033, send 0.000125, recv 0.030218, ring 0.000018, delay 0.000000)
+node1:3292568:3292568 [1] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 7 is 64-127,192-255. (GPU affinity = 64-127,192-255 ; CPU affinity = 0-255).
+node1:3292568:3292568 [1] NCCL INFO NVLS multicast support is not available on dev 1 (NVLS_NCHANNELS 0)
+node1:3292567:3292567 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 5 is 64-127,192-255. (GPU affinity = 64-127,192-255 ; CPU affinity = 0-255).
+node1:3292567:3292567 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+node1:3292568:3292568 [1] NCCL INFO comm 0x577c44768c60 rank 1 nRanks 2 nNodes 1 localRanks 2 localRank 1 MNNVL 0
+node1:3292567:3292567 [0] NCCL INFO comm 0x6519049fb360 rank 0 nRanks 2 nNodes 1 localRanks 2 localRank 0 MNNVL 0
+node1:3292568:3292568 [1] NCCL INFO Trees [0] -1/-1/-1->1->0 [1] 0/-1/-1->1->-1 [2] -1/-1/-1->1->0 [3] 0/-1/-1->1->-1
+node1:3292567:3292567 [0] NCCL INFO Channel 00/04 : 0 1
+node1:3292568:3292568 [1] NCCL INFO P2P Chunksize set to 131072
+node1:3292567:3292567 [0] NCCL INFO Channel 01/04 : 0 1
+node1:3292567:3292567 [0] NCCL INFO Channel 02/04 : 0 1
+node1:3292567:3292567 [0] NCCL INFO Channel 03/04 : 0 1
+node1:3292567:3292567 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] -1/-1/-1->0->1 [2] 1/-1/-1->0->-1 [3] -1/-1/-1->0->1
+node1:3292567:3292567 [0] NCCL INFO P2P Chunksize set to 131072
+node1:3292568:3292568 [1] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+node1:3292568:3292568 [1] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+node1:3292567:3292567 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+node1:3292567:3292567 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+node1:3292567:3292626 [0] NCCL INFO [Proxy Service] Device 0 CPU core 96
+node1:3292568:3292624 [0] NCCL INFO [Proxy Service] Device 1 CPU core 242
+node1:3292567:3292627 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 110
+node1:3292568:3292625 [0] NCCL INFO [Proxy Service UDS] Device 1 CPU core 111
+node1:3292568:3292568 [1] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+node1:3292568:3292568 [1] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+node1:3292568:3292568 [1] NCCL INFO 4 coll channels, 4 collnet channels, 0 nvls channels, 4 p2p channels, 2 p2p channels per peer
+node1:3292567:3292567 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+node1:3292567:3292567 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+node1:3292567:3292567 [0] NCCL INFO 4 coll channels, 4 collnet channels, 0 nvls channels, 4 p2p channels, 2 p2p channels per peer
+node1:3292567:3292567 [0] NCCL INFO CC Off, workFifoBytes 1048576
+node1:3292568:3292568 [1] NCCL INFO ncclCommInitRankConfig comm 0x577c44768c60 rank 1 nranks 2 cudaDev 1 nvmlDev 7 busId f4000 commId 0x674acb94f2cfbb13 - Init COMPLETE
+node1:3292567:3292567 [0] NCCL INFO ncclCommInitRankConfig comm 0x6519049fb360 rank 0 nranks 2 cudaDev 0 nvmlDev 5 busId 85000 commId 0x674acb94f2cfbb13 - Init COMPLETE
+node1:3292568:3292568 [1] NCCL INFO Init timings - ncclCommInitRankConfig: rank 1 nranks 2 total 0.16 (kernels 0.13, alloc 0.02, bootstrap 0.00, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.00, rest 0.00)
+node1:3292567:3292567 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.20 (kernels 0.14, alloc 0.02, bootstrap 0.03, allgathers 0.00, topo 0.01, graphs 0.00, connections 0.00, rest 0.00)
+node1:3292567:3292567 [0] NCCL INFO Channel 00/0 : 0[5] -> 1[7] via P2P/CUMEM
+node1:3292567:3292567 [0] NCCL INFO Channel 01/0 : 0[5] -> 1[7] via P2P/CUMEM
+node1:3292567:3292567 [0] NCCL INFO Channel 02/0 : 0[5] -> 1[7] via P2P/CUMEM
+node1:3292567:3292567 [0] NCCL INFO Channel 03/0 : 0[5] -> 1[7] via P2P/CUMEM
+node1:3292568:3292568 [1] NCCL INFO Channel 00/0 : 1[7] -> 0[5] via P2P/CUMEM
+node1:3292568:3292568 [1] NCCL INFO Channel 01/0 : 1[7] -> 0[5] via P2P/CUMEM
+node1:3292568:3292568 [1] NCCL INFO Channel 02/0 : 1[7] -> 0[5] via P2P/CUMEM
+node1:3292568:3292568 [1] NCCL INFO Channel 03/0 : 1[7] -> 0[5] via P2P/CUMEM
+node1:3292567:3292567 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+node1:3292568:3292568 [1] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+    all_reduce n=2 size=           8 B  t=      10.29 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          16 B  t=       9.87 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          32 B  t=      10.27 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          64 B  t=       9.36 us  algbw=    0.01 GB/s  busbw=    0.01 GB/s  iters=500x5
+    all_reduce n=2 size=         128 B  t=       9.23 us  algbw=    0.01 GB/s  busbw=    0.01 GB/s  iters=500x5
+    all_reduce n=2 size=         256 B  t=      10.57 us  algbw=    0.02 GB/s  busbw=    0.02 GB/s  iters=500x5
+    all_reduce n=2 size=         512 B  t=      10.35 us  algbw=    0.05 GB/s  busbw=    0.05 GB/s  iters=500x5
+    all_reduce n=2 size=        1024 B  t=       9.54 us  algbw=    0.11 GB/s  busbw=    0.11 GB/s  iters=500x5
+    all_reduce n=2 size=        2048 B  t=       9.76 us  algbw=    0.21 GB/s  busbw=    0.21 GB/s  iters=500x5
+    all_reduce n=2 size=        4096 B  t=      10.41 us  algbw=    0.39 GB/s  busbw=    0.39 GB/s  iters=500x5
+    all_reduce n=2 size=        8192 B  t=      10.26 us  algbw=    0.80 GB/s  busbw=    0.80 GB/s  iters=500x5
+    all_reduce n=2 size=       16384 B  t=      10.15 us  algbw=    1.61 GB/s  busbw=    1.61 GB/s  iters=500x5
+    all_reduce n=2 size=       32768 B  t=      10.34 us  algbw=    3.17 GB/s  busbw=    3.17 GB/s  iters=500x5
+    all_reduce n=2 size=       65536 B  t=      10.24 us  algbw=    6.40 GB/s  busbw=    6.40 GB/s  iters=500x5
+    all_reduce n=2 size=      131072 B  t=      11.21 us  algbw=   11.69 GB/s  busbw=   11.69 GB/s  iters=500x5
+    all_reduce n=2 size=      262144 B  t=      16.60 us  algbw=   15.80 GB/s  busbw=   15.80 GB/s  iters=500x5
+    all_reduce n=2 size=      524288 B  t=      28.59 us  algbw=   18.34 GB/s  busbw=   18.34 GB/s  iters=500x5
+    all_reduce n=2 size=     1048576 B  t=      43.29 us  algbw=   24.22 GB/s  busbw=   24.22 GB/s  iters=500x5
+    all_reduce n=2 size=     2097152 B  t=      67.54 us  algbw=   31.05 GB/s  busbw=   31.05 GB/s  iters=500x5
+    all_reduce n=2 size=     4194304 B  t=     118.04 us  algbw=   35.53 GB/s  busbw=   35.53 GB/s  iters=500x5
+    all_reduce n=2 size=     8388608 B  t=     218.07 us  algbw=   38.47 GB/s  busbw=   38.47 GB/s  iters=500x5
+    all_reduce n=2 size=    16777216 B  t=     418.65 us  algbw=   40.07 GB/s  busbw=   40.07 GB/s  iters=500x5
+    all_reduce n=2 size=    33554432 B  t=     821.41 us  algbw=   40.85 GB/s  busbw=   40.85 GB/s  iters=301x5
+    all_reduce n=2 size=    67108864 B  t=    1622.77 us  algbw=   41.35 GB/s  busbw=   41.35 GB/s  iters=153x5
+    all_reduce n=2 size=   134217728 B  t=    3215.29 us  algbw=   41.74 GB/s  busbw=   41.74 GB/s  iters=77x5
+    all_reduce n=2 size=   268435456 B  t=    6340.52 us  algbw=   42.34 GB/s  busbw=   42.34 GB/s  iters=39x5
+    all_reduce n=2 size=   536870912 B  t=   12398.27 us  algbw=   43.30 GB/s  busbw=   43.30 GB/s  iters=19x5
+    all_reduce n=2 size=  1073741824 B  t=   24519.06 us  algbw=   43.79 GB/s  busbw=   43.79 GB/s  iters=10x5
+node1:3292568:3292568 [1] NCCL INFO comm 0x577c44768c60 rank 1 nranks 2 cudaDev 1 busId f4000 - Destroy COMPLETE
+node1:3292567:3292567 [0] NCCL INFO comm 0x6519049fb360 rank 0 nranks 2 cudaDev 0 busId 85000 - Destroy COMPLETE
+node1:3292567:3292567 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault
+node1:3292568:3292568 [1] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault

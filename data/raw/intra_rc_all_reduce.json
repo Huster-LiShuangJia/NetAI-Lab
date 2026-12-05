@@ -1,0 +1,28 @@
+{
+  "op": "all_reduce",
+  "world_size": 2,
+  "dtype": "float32",
+  "label": "intra_rc",
+  "time_utc": "2026-12-03T22:31:21+00:00",
+  "torch": "2.10.0+cu130",
+  "nccl": "2.28.9",
+  "cuda": "13.0",
+  "python": "3.11.16",
+  "nccl_env": {
+    "NCCL_DEBUG": "INFO"
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "host": "node1",
+      "gpu": "NVIDIA RTX 6000D",
+      "cuda_visible_devices": "GPU-0,GPU-1"
+    },
+    {
+      "rank": 1,
+      "host": "node1",
+      "gpu": "NVIDIA RTX 6000D",
+      "cuda_visible_devices": "GPU-0,GPU-1"
+    }
+  ]
+}

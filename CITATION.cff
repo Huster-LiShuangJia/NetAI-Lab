@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "NetAI-Lab: reproducible experiments on networking and AI"
+abstract: >-
+  Experiments and models behind a course report on the two-way fusion of
+  networking and AI: a collective-communication benchmark (AllReduce over
+  PCIe, RDMA and TCP), an alpha-beta cost model and data/tensor-parallel step
+  model, packet-level GBN/SR and ECMP simulators, and an NSL-KDD anomaly
+  detection study with out-of-distribution evaluation.
+authors:
+  - family-names: Li
+    given-names: Jia
+version: 0.1.0
+date-released: "2026-12-05"
+license: MIT
+repository-code: "https://github.com/Huster-LiShuangJia/NetAI-Lab"
+keywords:
+  - networking
+  - collective communication
+  - NCCL
+  - RDMA
+  - ECMP
+  - NSL-KDD
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "网络与人工智能的双向融合：技术体系、实测分析与开源工具"
+  authors:
+    - family-names: Li
+      given-names: Jia
+  year: 2026
+  note: "Course report for 计算机通信与网络, 选题 55"

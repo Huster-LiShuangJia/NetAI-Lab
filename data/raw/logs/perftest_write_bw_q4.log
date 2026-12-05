@@ -1,0 +1,60 @@
+Disabling dynamic polling
+---------------------------------------------------------------------------------------
+                    RDMA_Write BW Test
+ Dual-port       : OFF		Device         : mlx5_1
+ Number of qps   : 4		Transport type : IB
+ Connection type : RC		Using SRQ      : OFF
+ PCIe relax order: ON		Lock-free      : OFF
+ ibv_wr* API     : ON		Using Enhanced Reorder      : OFF
+ TX depth        : 128
+ CQ Moderation   : 100
+ CQE Poll Batch  : 16
+ Mtu             : 4096[B]
+ Link type       : Ethernet
+ GID index       : 3
+ Max inline data : 0[B]
+ rdma_cm QPs	 : OFF
+ Data ex. method : Ethernet
+---------------------------------------------------------------------------------------
+ local address: LID 0000 QPN 0x02ce PSN 0x198301 RKey 0x203ee4 VAddr 0x007f0da613b000
+ GID: <gid>
+ local address: LID 0000 QPN 0x02cf PSN 0x431757 RKey 0x203ee4 VAddr 0x007f0da693b000
+ GID: <gid>
+ local address: LID 0000 QPN 0x02d0 PSN 0x2e9b55 RKey 0x203ee4 VAddr 0x007f0da713b000
+ GID: <gid>
+ local address: LID 0000 QPN 0x02d1 PSN 0xe92080 RKey 0x203ee4 VAddr 0x007f0da793b000
+ GID: <gid>
+ remote address: LID 0000 QPN 0x05fa PSN 0xca8e5d RKey 0x203ee7 VAddr 0x0076a0561bd000
+ GID: <gid>
+ remote address: LID 0000 QPN 0x05fb PSN 0xa99583 RKey 0x203ee7 VAddr 0x0076a0569bd000
+ GID: <gid>
+ remote address: LID 0000 QPN 0x05fc PSN 0xbddc11 RKey 0x203ee7 VAddr 0x0076a0571bd000
+ GID: <gid>
+ remote address: LID 0000 QPN 0x05fd PSN 0x60988c RKey 0x203ee7 VAddr 0x0076a0579bd000
+ GID: <gid>
+---------------------------------------------------------------------------------------
+ #bytes     #iterations    BW peak[Gb/sec]    BW average[Gb/sec]   MsgRate[Mpps]
+ 2          8000             0.10               0.10   		     6.263328
+ 4          8000             0.20               0.20   		     6.366939
+ 8          8000             0.41               0.41   		     6.385602
+ 16         8000             0.82               0.82   		     6.376521
+ 32         8000             1.63               1.63   		     6.365514
+ 64         8000             3.25               3.24   		     6.337688
+ 128        8000             6.55               6.55   		     6.394736
+ 256        8000             13.02              13.01  		     6.351980
+ 512        8000             25.99              25.99  		     6.344439
+ 1024       8000             51.99              51.89  		     6.334097
+ 2048       8000             103.78             103.67 		     6.327397
+ 4096       8000             204.42             203.95 		     6.224080
+ 8192       8000             387.59             387.39 		     5.911122
+ 16384      8000             390.39             390.10 		     2.976206
+ 32768      8000             391.26             391.15 		     1.492136
+ 65536      8000             391.70             391.65 		     0.747014
+ 131072     8000             391.93             391.91 		     0.373752
+ 262144     8000             392.04             392.03 		     0.186936
+ 524288     8000             392.10             392.09 		     0.093481
+ 1048576    8000             392.13             392.12 		     0.046745
+ 2097152    8000             392.13             392.12 		     0.023372
+ 4194304    8000             392.15             392.15 		     0.011687
+ 8388608    8000             392.14             392.14 		     0.005843
+---------------------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+model,operating,recall_known_other,recall_known_shifted,n_known_other,n_known_shifted
+LR,default,0.9833,0.0316,6908,2175
+LR,fpr,0.9909,0.0978,6908,2175
+RF,default,0.9903,0.0668,6908,2175
+RF,fpr,0.9995,0.9617,6908,2175
+HGB,default,0.9914,0.0825,6908,2175
+HGB,fpr,0.9984,0.5739,6908,2175
+MLP,default,0.9925,0.1969,6908,2175
+MLP,fpr,0.9973,0.5048,6908,2175
+IForest,default,0.8443,0.0653,6908,2175
+Mahalanobis,default,0.9319,0.5134,6908,2175

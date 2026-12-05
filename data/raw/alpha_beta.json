@@ -1,0 +1,130 @@
+{
+  "inter2x2_all_reduce": {
+    "n_ranks": 4,
+    "alpha_us": 22.148511561681516,
+    "fit_alpha_us": 163.40297103550031,
+    "fit_busbw_GBps": 47.280013939682505,
+    "busbw_1GiB_GBps": 47.09695920867665,
+    "busbw_max_GBps": 47.09695920867665,
+    "half_peak_size_bytes": 2097152
+  },
+  "inter_rdma_all_reduce": {
+    "n_ranks": 2,
+    "alpha_us": 22.09459216828691,
+    "fit_alpha_us": 259.2311260135232,
+    "fit_busbw_GBps": 48.44372704436892,
+    "busbw_1GiB_GBps": 47.90599184814898,
+    "busbw_max_GBps": 47.90599184814898,
+    "half_peak_size_bytes": 4194304
+  },
+  "inter_rdma_all_to_all": {
+    "n_ranks": 2,
+    "alpha_us": 21.028767150710337,
+    "fit_alpha_us": 38.155441870917514,
+    "fit_busbw_GBps": 24.412016478295396,
+    "busbw_1GiB_GBps": 24.379861493648946,
+    "busbw_max_GBps": 24.379861493648946,
+    "half_peak_size_bytes": 2097152
+  },
+  "inter_tcp16_all_reduce": {
+    "n_ranks": 2,
+    "alpha_us": 42.41459282638971,
+    "fit_alpha_us": 4262.293068071219,
+    "fit_busbw_GBps": 1.7322412439707695,
+    "busbw_1GiB_GBps": 1.731837642465056,
+    "busbw_max_GBps": 1.731837642465056,
+    "half_peak_size_bytes": 262144
+  },
+  "inter_tcp_all_reduce": {
+    "n_ranks": 2,
+    "alpha_us": 42.26591954648029,
+    "fit_alpha_us": 429.9363742271992,
+    "fit_busbw_GBps": 2.9041939919497315,
+    "busbw_1GiB_GBps": 2.8989439316000163,
+    "busbw_max_GBps": 2.9051604014918957,
+    "half_peak_size_bytes": 1048576
+  },
+  "intra_pix_all_reduce": {
+    "n_ranks": 2,
+    "alpha_us": 9.747295734996442,
+    "fit_alpha_us": 227.02238250834577,
+    "fit_busbw_GBps": 44.46727773121538,
+    "busbw_1GiB_GBps": 44.18485444743545,
+    "busbw_max_GBps": 44.18485444743545,
+    "half_peak_size_bytes": 1048576
+  },
+  "intra_rc_all_reduce": {
+    "n_ranks": 2,
+    "alpha_us": 10.072095847135643,
+    "fit_alpha_us": 172.84927889705128,
+    "fit_busbw_GBps": 44.04620012149442,
+    "busbw_1GiB_GBps": 43.79212875408597,
+    "busbw_max_GBps": 43.79212875408597,
+    "half_peak_size_bytes": 1048576
+  },
+  "_perftest": {
+    "perftest_write_bw_q1": {
+      "bw_avg_Gbps": {
+        "2": 0.074184,
+        "4": 0.15,
+        "8": 0.3,
+        "16": 0.6,
+        "32": 1.2,
+        "64": 2.4,
+        "128": 4.78,
+        "256": 9.51,
+        "512": 19.1,
+        "1024": 38.0,
+        "2048": 75.84,
+        "4096": 144.49,
+        "8192": 237.75,
+        "16384": 361.57,
+        "32768": 388.22,
+        "65536": 390.39,
+        "131072": 391.29,
+        "262144": 201.43,
+        "524288": 177.01,
+        "1048576": 187.1,
+        "2097152": 202.69,
+        "4194304": 219.29,
+        "8388608": 245.9
+      }
+    },
+    "perftest_write_bw_q4": {
+      "bw_avg_Gbps": {
+        "2": 0.1,
+        "4": 0.2,
+        "8": 0.41,
+        "16": 0.82,
+        "32": 1.63,
+        "64": 3.24,
+        "128": 6.55,
+        "256": 13.01,
+        "512": 25.99,
+        "1024": 51.89,
+        "2048": 103.67,
+        "4096": 203.95,
+        "8192": 387.39,
+        "16384": 390.1,
+        "32768": 391.15,
+        "65536": 391.65,
+        "131072": 391.91,
+        "262144": 392.03,
+        "524288": 392.09,
+        "1048576": 392.12,
+        "2097152": 392.12,
+        "4194304": 392.15,
+        "8388608": 392.14
+      }
+    },
+    "perftest_write_lat": {
+      "size": 8,
+      "lat_min_us": 4.77,
+      "lat_typical_us": 4.79,
+      "lat_avg_us": 4.8,
+      "lat_p99_us": 4.87,
+      "lat_p999_us": 6.27
+    }
+  },
+  "_notes": "alpha_us = median time of messages <= 1 KiB; fit_* = least squares t = a + bus_bytes/B over messages >= 64 MiB; busbw follows nccl-tests (all_reduce x2(n-1)/n)."
+}

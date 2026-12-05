@@ -1,0 +1,214 @@
+{
+ "params": {
+  "dp_params": 7000000000.0,
+  "tokens_per_gpu": 16384,
+  "dp": 16,
+  "tp": 8,
+  "seq": 2048,
+  "hidden": [
+   12288,
+   4096
+  ],
+  "grad_bytes": 2,
+  "bucket_MiB": 25,
+  "accelerators": {
+   "H100": {
+    "peak_TFLOPS": 989.0,
+    "mfu": 0.4
+   },
+   "B200": {
+    "peak_TFLOPS": 2250.0,
+    "mfu": 0.4
+   }
+  },
+  "links": {
+   "inter_rdma_all_reduce": {
+    "alpha_us": 22.09459216828691,
+    "busbw_GBps": 47.90599184814898,
+    "source": "E1 measured (alpha_beta.json)"
+   },
+   "inter_tcp_all_reduce": {
+    "alpha_us": 42.26591954648029,
+    "busbw_GBps": 2.8989439316000163,
+    "source": "E1 measured (alpha_beta.json)"
+   },
+   "intra_pix_all_reduce": {
+    "alpha_us": 9.747295734996442,
+    "busbw_GBps": 44.18485444743545,
+    "source": "E1 measured (alpha_beta.json)"
+   },
+   "intra_rc_all_reduce": {
+    "alpha_us": 10.072095847135643,
+    "busbw_GBps": 43.79212875408597,
+    "source": "E1 measured (alpha_beta.json)"
+   },
+   "inter_rdma_all_to_all": {
+    "alpha_us": 21.028767150710337,
+    "busbw_GBps": 24.379861493648946,
+    "source": "E1 measured (alpha_beta.json)"
+   }
+  }
+ },
+ "dp_points": {
+  "H100/tcp_25g_measured": {
+   "bw_Gbps": 23.19155145280013,
+   "alpha_us": 42.26591954648029,
+   "t_comp_s": 1.7394539939332658,
+   "t_comm_s": 9.077633895303183,
+   "comm_to_comp": 5.218668574715663,
+   "t_step_no_overlap_s": 10.817087889236449,
+   "t_step_ideal_overlap_s": 9.657451893280939,
+   "eff_no_overlap": 0.1608061256176083,
+   "eff_ideal_overlap": 0.1801152118752433
+  },
+  "H100/rdma_400g_measured": {
+   "bw_Gbps": 383.24793478519183,
+   "alpha_us": 22.09459216828691,
+   "t_comp_s": 1.7394539939332658,
+   "t_comm_s": 0.5597687650113392,
+   "comm_to_comp": 0.32180716878035165,
+   "t_step_no_overlap_s": 2.2992227589446053,
+   "t_step_ideal_overlap_s": 1.7394539939332656,
+   "eff_no_overlap": 0.7565400034278167,
+   "eff_ideal_overlap": 1.0000000000000002
+  },
+  "B200/tcp_25g_measured": {
+   "bw_Gbps": 23.19155145280013,
+   "alpha_us": 42.26591954648029,
+   "t_comp_s": 0.7645866666666666,
+   "t_comm_s": 9.077633895303183,
+   "comm_to_comp": 11.872602925288414,
+   "t_step_no_overlap_s": 9.84222056196985,
+   "t_step_ideal_overlap_s": 9.332496117525405,
+   "eff_no_overlap": 0.07768436623143915,
+   "eff_ideal_overlap": 0.08192734902196816
+  },
+  "B200/rdma_400g_measured": {
+   "bw_Gbps": 383.24793478519183,
+   "alpha_us": 22.09459216828691,
+   "t_comp_s": 0.7645866666666666,
+   "t_comm_s": 0.5597687650113392,
+   "comm_to_comp": 0.7321194436357847,
+   "t_step_no_overlap_s": 1.324355431678006,
+   "t_step_ideal_overlap_s": 0.8146309872335614,
+   "eff_no_overlap": 0.5773273914072357,
+   "eff_ideal_overlap": 0.9385681107751102
+  }
+ },
+ "dp_hide_bandwidth_Gbps": {
+  "H100": 181.09130859375,
+  "B200": 411.9873046875
+ },
+ "tp_points": [
+  {
+   "link": "TCP 25G（实测）",
+   "measured": true,
+   "h": 12288,
+   "bw_Gbps": 23.19155145280013,
+   "alpha_us": 42.26591954648029,
+   "t_comp_s": 0.007230657783458037,
+   "t_comm_s": 0.1217035066729295,
+   "bytes_per_layer": 352321536.0,
+   "comm_share": 0.9439197685582874
+  },
+  {
+   "link": "TCP 25G（实测）",
+   "measured": true,
+   "h": 4096,
+   "bw_Gbps": 23.19155145280013,
+   "alpha_us": 42.26591954648029,
+   "t_comp_s": 0.0008468337944590495,
+   "t_comm_s": 0.04068054467643378,
+   "bytes_per_layer": 117440512.0,
+   "comm_share": 0.9796078195725114
+  },
+  {
+   "link": "PCIe 5.0 机内（实测）",
+   "measured": true,
+   "h": 12288,
+   "bw_Gbps": 353.4788355794836,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.007230657783458037,
+   "t_comm_s": 0.008012796959519619,
+   "bytes_per_layer": 352321536.0,
+   "comm_share": 0.5256549184305447
+  },
+  {
+   "link": "PCIe 5.0 机内（实测）",
+   "measured": true,
+   "h": 4096,
+   "bw_Gbps": 353.4788355794836,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.0008468337944590495,
+   "t_comm_s": 0.0026969251084665302,
+   "bytes_per_layer": 117440512.0,
+   "comm_share": 0.7610351557043176
+  },
+  {
+   "link": "RDMA 400G（实测）",
+   "measured": true,
+   "h": 12288,
+   "bw_Gbps": 383.24793478519183,
+   "alpha_us": 22.09459216828691,
+   "t_comp_s": 0.007230657783458037,
+   "t_comm_s": 0.00744281405422953,
+   "bytes_per_layer": 352321536.0,
+   "comm_share": 0.5072292458498673
+  },
+  {
+   "link": "RDMA 400G（实测）",
+   "measured": true,
+   "h": 4096,
+   "bw_Gbps": 383.24793478519183,
+   "alpha_us": 22.09459216828691,
+   "t_comp_s": 0.0008468337944590495,
+   "t_comm_s": 0.002539856930525275,
+   "bytes_per_layer": 117440512.0,
+   "comm_share": 0.749952427538842
+  },
+  {
+   "link": "NVLink H800（规格）",
+   "measured": false,
+   "h": 12288,
+   "bw_Gbps": 1600.0,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.007230657783458037,
+   "t_comm_s": 0.0018005968629399858,
+   "bytes_per_layer": 352321536.0,
+   "comm_share": 0.19937394453362314
+  },
+  {
+   "link": "NVLink H800（规格）",
+   "measured": false,
+   "h": 4096,
+   "bw_Gbps": 1600.0,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.0008468337944590495,
+   "t_comm_s": 0.0006261917429399858,
+   "bytes_per_layer": 117440512.0,
+   "comm_share": 0.4251058294927263
+  },
+  {
+   "link": "NVLink H100（规格）",
+   "measured": false,
+   "h": 12288,
+   "bw_Gbps": 3600.0,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.007230657783458037,
+   "t_comm_s": 0.0008219259296066524,
+   "bytes_per_layer": 352321536.0,
+   "comm_share": 0.10206983980472524
+  },
+  {
+   "link": "NVLink H100（规格）",
+   "measured": false,
+   "h": 4096,
+   "bw_Gbps": 3600.0,
+   "alpha_us": 9.747295734996442,
+   "t_comp_s": 0.0008468337944590495,
+   "t_comm_s": 0.0002999680984955413,
+   "bytes_per_layer": 117440512.0,
+   "comm_share": 0.2615692390624777
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+path,n_ranks,alpha_us,busbw_1GiB_GBps,fit_busbw_GBps,half_peak_size_bytes
+inter2x2_all_reduce,4,22.149,47.097,47.280,2097152
+inter_rdma_all_reduce,2,22.095,47.906,48.444,4194304
+inter_rdma_all_to_all,2,21.029,24.380,24.412,2097152
+inter_tcp16_all_reduce,2,42.415,1.732,1.732,262144
+inter_tcp_all_reduce,2,42.266,2.899,2.904,1048576
+intra_pix_all_reduce,2,9.747,44.185,44.467,1048576
+intra_rc_all_reduce,2,10.072,43.792,44.046,1048576

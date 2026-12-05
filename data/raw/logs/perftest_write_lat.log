@@ -1,0 +1,24 @@
+Disabling dynamic polling
+---------------------------------------------------------------------------------------
+                    RDMA_Write Latency Test
+ Dual-port       : OFF		Device         : mlx5_1
+ Number of qps   : 1		Transport type : IB
+ Connection type : RC		Using SRQ      : OFF
+ PCIe relax order: OFF		Lock-free      : OFF
+ ibv_wr* API     : ON		Using Enhanced Reorder      : OFF
+ TX depth        : 1
+ Mtu             : 4096[B]
+ Link type       : Ethernet
+ GID index       : 3
+ Max inline data : 220[B]
+ rdma_cm QPs	 : OFF
+ Data ex. method : Ethernet
+---------------------------------------------------------------------------------------
+ local address: LID 0000 QPN 0x02cc PSN 0x94fcb5 RKey 0x1ff978 VAddr 0x005653c96d6000
+ GID: <gid>
+ remote address: LID 0000 QPN 0x05f8 PSN 0xbb638f RKey 0x1fde9c VAddr 0x005931f197d000
+ GID: <gid>
+---------------------------------------------------------------------------------------
+ #bytes #iterations    t_min[usec]    t_max[usec]  t_typical[usec]    t_avg[usec]    t_stdev[usec]   99% percentile[usec]   99.9% percentile[usec] 
+ 8       50000          4.77           11.94        4.79     	       4.80        	0.07   		4.87    		6.27   
+---------------------------------------------------------------------------------------

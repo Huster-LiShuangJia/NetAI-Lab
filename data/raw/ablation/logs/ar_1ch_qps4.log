@@ -1,0 +1,64 @@
+node0:830536:830536 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+node0:830536:830536 [0] NCCL INFO NCCL_SOCKET_IFNAME set to <iface>
+node0:830536:830536 [0] NCCL INFO cudaDriverVersion 13000
+node0:830536:830536 [0] NCCL INFO NCCL version 2.28.9+cuda13.0
+node0:830536:830536 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+node0:830536:830536 [0] NCCL INFO NCCL_IB_HCA set to =mlx5_1
+node0:830536:830536 [0] NCCL INFO NET/IB: [1] mlx5_1:uverbs1:1/RoCE provider=Mlx5 speed=400000 context=0x56009a399f98 pciPath=/sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:02.0/0000:05:00.0 ar=0
+node0:830536:830536 [0] NCCL INFO NET/IB : Made virtual device [0] name=mlx5_1 speed=400000 ndevs=1
+node0:830536:830536 [0] NCCL INFO NET/IB : Using [0]mlx5_1:1/RoCE [RO]; OOB <iface>:x.x.x.x<0>
+node0:830536:830536 [0] NCCL INFO Initialized NET plugin IB
+node0:830536:830536 [0] NCCL INFO Assigned NET plugin IB to comm
+node0:830536:830536 [0] NCCL INFO Assigned GIN plugin GIN_IB_GDAKI to comm
+node0:830536:830536 [0] NCCL INFO Using network IB
+node0:830536:830536 [0] NCCL INFO DMA-BUF is available on GPU device 0
+node0:830536:830536 [0] NCCL INFO ncclCommInitRankConfig comm 0x560093d07c90 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 3000 commId 0x4dcbfebb4bb0f68f - Init START
+node0:830536:830536 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+node0:830536:830536 [0] NCCL INFO NET/IB : GPU Direct RDMA Enabled for HCA 0 'mlx5_1'
+node0:830536:830536 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 0 (distance 4 <= 5), read 0 mode Default
+node0:830536:830536 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 0 (distance 4 <= 5), read 0 mode Default
+node0:830536:830536 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-55,112-167. (GPU affinity = 0-55,112-167 ; CPU affinity = 0-223).
+node0:830536:830536 [0] NCCL INFO comm 0x560093d07c90 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+node0:830536:830536 [0] NCCL INFO Channel 00/01 : 0 1
+node0:830536:830536 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1
+node0:830536:830536 [0] NCCL INFO P2P Chunksize set to 131072
+node0:830536:830536 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+node0:830536:830536 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+node0:830536:830796 [0] NCCL INFO [Proxy Service] Device 0 CPU core 22
+node0:830536:830797 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 17
+node0:830536:830536 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+node0:830536:830536 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+node0:830536:830536 [0] NCCL INFO 1 coll channels, 1 collnet channels, 0 nvls channels, 1 p2p channels, 1 p2p channels per peer
+node0:830536:830536 [0] NCCL INFO CC Off, workFifoBytes 1048576
+node0:830536:830536 [0] NCCL INFO ncclCommInitRankConfig comm 0x560093d07c90 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 3000 commId 0x4dcbfebb4bb0f68f - Init COMPLETE
+node0:830536:830536 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.36 (kernels 0.12, alloc 0.07, bootstrap 0.16, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.00, rest 0.00)
+node0:830536:830536 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 0 (distance 4 <= 5), read 0 mode Default
+node0:830536:830796 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+node0:830536:830536 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f8380004f70
+node0:830536:830536 [0] NCCL INFO Channel 00/0 : 1[5] -> 0[0] [receive] via NET/IB/0/GDRDMA
+node0:830536:830536 [0] NCCL INFO GPU Direct RDMA Enabled for GPU 0 / HCA 0 (distance 4 <= 5), read 1 mode Default
+node0:830536:830796 [0] NCCL INFO New proxy send connection 1 from local rank 0, transport 2
+node0:830536:830536 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7f8380004fe8
+node0:830536:830798 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 139
+    all_reduce n=2 size=     1048576 B  t=      95.63 us  algbw=   10.96 GB/s  busbw=   10.96 GB/s  iters=500x3
+    all_reduce n=2 size=     4194304 B  t=     344.61 us  algbw=   12.17 GB/s  busbw=   12.17 GB/s  iters=500x3
+    all_reduce n=2 size=    16777216 B  t=     756.88 us  algbw=   22.17 GB/s  busbw=   22.17 GB/s  iters=327x3
+    all_reduce n=2 size=    67108864 B  t=    2997.20 us  algbw=   22.39 GB/s  busbw=   22.39 GB/s  iters=83x3
+    all_reduce n=2 size=   268435456 B  t=   12773.94 us  algbw=   21.01 GB/s  busbw=   21.01 GB/s  iters=19x3
+    all_reduce n=2 size=  1073741824 B  t=   51040.24 us  algbw=   21.04 GB/s  busbw=   21.04 GB/s  iters=5x3
+576:830536:830536 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[5] [send] via NET/IB/0/GDRDMA
+node0:830536:830796 [0] NCCL INFO NET/IB: NCCL Dev 0 IbDev 0 Port 1 qpn 815 mtu 5 GID 3 (<gid>) fifoRkey=0x178d31 fifoLkey=0x178d31
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 815 query_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: NCCL Dev 0 IbDev 0 Port 1 qpn 816 mtu 5 GID 3 (<gid>) fifoRkey=0x178d31 fifoLkey=0x178d31
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 816 query_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: NCCL Dev 0 IbDev 0 Port 1 qpn 817 mtu 5 GID 3 (<gid>) fifoRkey=0x178d31 fifoLkey=0x178d31
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 817 query_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: NCCL Dev 0 IbDev 0 Port 1 qpn 818 mtu 5 GID 3 (<gid>) fifoRkey=0x178d31 fifoLkey=0x178d31
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 818 query_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 815 set_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 816 set_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 817 set_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830796 [0] NCCL INFO NET/IB: IbDev 0 Port 1 qpn 818 set_ece={supported=1, vendor_id=0x15b3, options=0x30000002, comp_mask=0x0}
+node0:830536:830536 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 1
+node0:830536:830536 [0] NCCL INFO comm 0x560093d07c90 rank 0 nranks 2 cudaDev 0 busId 3000 - Destroy COMPLETE
+node0:830536:830536 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault

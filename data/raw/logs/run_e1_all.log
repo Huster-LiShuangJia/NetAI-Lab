@@ -1,0 +1,12 @@
+intra exit=0
+intra_rc exit=0
+inter_rdma all_reduce: rank0 exit=0
+inter_rdma all_reduce: rank1 exit=0
+inter_rdma all_to_all: rank0 exit=0
+inter_rdma all_to_all: rank1 exit=0
+inter_tcp all_reduce: rank0 exit=0
+inter_tcp all_reduce: rank1 exit=0
+inter_tcp16 all_reduce: rank0 exit=0
+inter_tcp16 all_reduce: rank1 exit=0
+perftest done
+results in <path>

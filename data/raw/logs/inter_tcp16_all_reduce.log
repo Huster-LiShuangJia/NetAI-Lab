@@ -1,0 +1,76 @@
+node0:661248:661248 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+node0:661248:661248 [0] NCCL INFO NCCL_SOCKET_IFNAME set to <iface>
+node0:661248:661248 [0] NCCL INFO cudaDriverVersion 13000
+node0:661248:661248 [0] NCCL INFO NCCL version 2.28.9+cuda13.0
+node0:661248:661248 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+node0:661248:661248 [0] NCCL INFO transport/net_ib.cc:852 -> 3
+node0:661248:661248 [0] NCCL INFO Failed to initialize NET plugin IB
+node0:661248:661248 [0] NCCL INFO NET/Socket : Using [0]<iface>:x.x.x.x<0>
+node0:661248:661248 [0] NCCL INFO Initialized NET plugin Socket
+node0:661248:661248 [0] NCCL INFO Assigned NET plugin Socket to comm
+node0:661248:661248 [0] NCCL INFO Using network Socket
+node0:661248:661248 [0] NCCL INFO ncclCommInitRankConfig comm 0x55d484293020 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 3000 commId 0x15cceb9681a37e81 - Init START
+node0:661248:661248 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+node0:661248:661248 [0] NCCL INFO NET/Socket : GPU Direct RDMA Disabled for HCA 0 '<iface>'
+node0:661248:661248 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-55,112-167. (GPU affinity = 0-55,112-167 ; CPU affinity = 0-223).
+node0:661248:661248 [0] NCCL INFO comm 0x55d484293020 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+node0:661248:661248 [0] NCCL INFO Channel 00/02 : 0 1
+node0:661248:661248 [0] NCCL INFO Channel 01/02 : 0 1
+node0:661248:661248 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] -1/-1/-1->0->1
+node0:661248:661248 [0] NCCL INFO P2P Chunksize set to 131072
+node0:661248:661248 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+node0:661248:661248 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+node0:661248:664725 [0] NCCL INFO [Proxy Service] Device 0 CPU core 119
+node0:661248:664726 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 19
+node0:661248:661248 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+node0:661248:661248 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+node0:661248:661248 [0] NCCL INFO 2 coll channels, 2 collnet channels, 0 nvls channels, 2 p2p channels, 2 p2p channels per peer
+node0:661248:661248 [0] NCCL INFO CC Off, workFifoBytes 1048576
+node0:661248:661248 [0] NCCL INFO ncclCommInitRankConfig comm 0x55d484293020 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId 3000 commId 0x15cceb9681a37e81 - Init COMPLETE
+node0:661248:661248 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.16 (kernels 0.15, alloc 0.00, bootstrap 0.00, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.00, rest 0.00)
+node0:661248:664725 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+node0:661248:661248 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7ff044004f70
+node0:661248:664727 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 8
+node0:661248:664725 [0] NCCL INFO NET/Socket: Using 4 threads and 4 sockets per thread
+node0:661248:661248 [0] NCCL INFO Channel 00/0 : 1[5] -> 0[0] [receive] via NET/Socket/0
+node0:661248:664725 [0] NCCL INFO New proxy recv connection 1 from local rank 0, transport 2
+node0:661248:661248 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7ff044004fe8
+node0:661248:664725 [0] NCCL INFO NET/Socket: Using 4 threads and 4 sockets per thread
+node0:661248:661248 [0] NCCL INFO Channel 01/0 : 1[5] -> 0[0] [receive] via NET/Socket/0
+node0:661248:664725 [0] NCCL INFO New proxy send connection 2 from local rank 0, transport 2
+node0:661248:661248 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7ff044005060
+node0:661248:661248 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[5] [send] via NET/Socket/0
+node0:661248:664725 [0] NCCL INFO New proxy send connection 3 from local rank 0, transport 2
+node0:661248:661248 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x7ff0440050d8
+node0:661248:661248 [0] NCCL INFO Channel 01/    all_reduce n=2 size=           8 B  t=      38.60 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          16 B  t=      39.58 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          32 B  t=      41.80 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=          64 B  t=      42.28 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=         128 B  t=      42.55 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=         256 B  t=      72.41 us  algbw=    0.00 GB/s  busbw=    0.00 GB/s  iters=500x5
+    all_reduce n=2 size=         512 B  t=      78.45 us  algbw=    0.01 GB/s  busbw=    0.01 GB/s  iters=500x5
+    all_reduce n=2 size=        1024 B  t=      77.05 us  algbw=    0.01 GB/s  busbw=    0.01 GB/s  iters=500x5
+    all_reduce n=2 size=        2048 B  t=      79.61 us  algbw=    0.03 GB/s  busbw=    0.03 GB/s  iters=500x5
+    all_reduce n=2 size=        4096 B  t=      79.27 us  algbw=    0.05 GB/s  busbw=    0.05 GB/s  iters=500x5
+    all_reduce n=2 size=        8192 B  t=      93.91 us  algbw=    0.09 GB/s  busbw=    0.09 GB/s  iters=500x5
+    all_reduce n=2 size=       16384 B  t=     111.00 us  algbw=    0.15 GB/s  busbw=    0.15 GB/s  iters=500x5
+    all_reduce n=2 size=       32768 B  t=     136.83 us  algbw=    0.24 GB/s  busbw=    0.24 GB/s  iters=500x5
+    all_reduce n=2 size=       65536 B  t=     142.62 us  algbw=    0.46 GB/s  busbw=    0.46 GB/s  iters=500x5
+    all_reduce n=2 size=      131072 B  t=     240.91 us  algbw=    0.54 GB/s  busbw=    0.54 GB/s  iters=500x5
+    all_reduce n=2 size=      262144 B  t=     210.39 us  algbw=    1.25 GB/s  busbw=    1.25 GB/s  iters=500x5
+    all_reduce n=2 size=      524288 B  t=     359.96 us  algbw=    1.46 GB/s  busbw=    1.46 GB/s  iters=500x5
+    all_reduce n=2 size=     1048576 B  t=     845.27 us  algbw=    1.24 GB/s  busbw=    1.24 GB/s  iters=426x5
+    all_reduce n=2 size=     2097152 B  t=    1658.10 us  algbw=    1.26 GB/s  busbw=    1.26 GB/s  iters=147x5
+    all_reduce n=2 size=     4194304 B  t=    2916.33 us  algbw=    1.44 GB/s  busbw=    1.44 GB/s  iters=83x5
+    all_reduce n=2 size=     8388608 B  t=    4891.58 us  algbw=    1.71 GB/s  busbw=    1.71 GB/s  iters=46x5
+    all_reduce n=2 size=    16777216 B  t=   10447.14 us  algbw=    1.61 GB/s  busbw=    1.61 GB/s  iters=23x5
+    all_reduce n=2 size=    33554432 B  t=   20311.34 us  algbw=    1.65 GB/s  busbw=    1.65 GB/s  iters=13x5
+    all_reduce n=2 size=    67108864 B  t=   39495.33 us  algbw=    1.70 GB/s  busbw=    1.70 GB/s  iters=5x5
+    all_reduce n=2 size=   134217728 B  t=   81334.40 us  algbw=    1.65 GB/s  busbw=    1.65 GB/s  iters=5x5
+    all_reduce n=2 size=   268435456 B  t=  157744.93 us  algbw=    1.70 GB/s  busbw=    1.70 GB/s  iters=5x5
+    all_reduce n=2 size=   536870912 B  t=  323708.27 us  algbw=    1.66 GB/s  busbw=    1.66 GB/s  iters=5x5
+    all_reduce n=2 size=  1073741824 B  t=  620001.44 us  algbw=    1.73 GB/s  busbw=    1.73 GB/s  iters=5x5
+0 : 0[0] -> 1[5] [send] via NET/Socket/0
+node0:661248:661248 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+node0:661248:661248 [0] NCCL INFO comm 0x55d484293020 rank 0 nranks 2 cudaDev 0 busId 3000 - Destroy COMPLETE
+node0:661248:661248 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault

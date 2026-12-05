@@ -1,0 +1,18 @@
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "target_fpr": 0.05,
+ "jobs": 16,
+ "wall_seconds": 36.4,
+ "python": "3.10.12",
+ "numpy": "2.2.6",
+ "scikit_learn": "1.7.2",
+ "platform": "Linux-5.15.0-187-generic-x86_64-with-glibc2.35",
+ "data_sha256": {
+  "KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+  "KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+ }
+}

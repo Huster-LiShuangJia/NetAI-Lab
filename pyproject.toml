@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netai-lab"
+version = "0.1.0"
+description = "Measurements, models and small experiments on networking x AI: collective-communication benchmarks, alpha-beta models, loss/ECMP simulators and an AI-for-network anomaly-detection study."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Jia Li" }]
+keywords = ["networking", "collective-communication", "NCCL", "RDMA", "ECMP",
+            "NSL-KDD", "reproducibility"]
+classifiers = [
+  "Intended Audience :: Education",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/Huster-LiShuangJia/NetAI-Lab"
+Repository = "https://github.com/Huster-LiShuangJia/NetAI-Lab"
+Issues = "https://github.com/Huster-LiShuangJia/NetAI-Lab/issues"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+bench = ["torch>=2.2"]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["netai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

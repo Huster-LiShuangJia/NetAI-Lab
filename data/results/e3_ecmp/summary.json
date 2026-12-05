@@ -1,0 +1,217 @@
+{
+  "model": {
+    "metric": "eta = max(1, N/(K r)) / max(1, C/(m r)); C = max sub-flows on one uplink; r = uplink rate / NIC rate; a synchronous collective waits for its slowest flow",
+    "hash": "each sub-flow independently uniform over the K uplinks (ideal random hash)",
+    "spray": "per-packet random spraying = 16384 sub-flows (67108864 B flow / 4096 B MTU)",
+    "analytic": "exact max-load distribution (Poissonisation) when N*m <= 4096",
+    "trials": 200000,
+    "trials_large": 20000,
+    "seed": 2026
+  },
+  "validation": {
+    "points_compared": 47,
+    "max_abs_diff_mean_eta_analytic_vs_mc": 0.0006783333333334474,
+    "max_z_mean_eta": 2.0812094390628335,
+    "points_with_z_gt_3": 0,
+    "degenerate_points_mc_se_0": 5,
+    "max_abs_diff_degenerate": 2.7249947520679996e-08
+  },
+  "headline": {
+    "N=K=4": {
+      "ecmp_mean_eta": 0.5117187500000002,
+      "ecmp_p01_eta": 0.25,
+      "ecmp_mean_max_load": 2.124999999999999,
+      "p_any_link_ge2_flows": 0.90625,
+      "qp4_mean_eta": 0.6708752766716308,
+      "qp16_mean_eta": 0.7999357013214445,
+      "spray_mean_eta_mc": 0.9920087907591596,
+      "spray_p01_eta_mc": 0.981371668164121,
+      "ecmp_uplink2x_mean_eta": 0.9296875000000002
+    },
+    "N=K=8": {
+      "ecmp_mean_eta": 0.4099939544995633,
+      "ecmp_p01_eta": 0.25,
+      "ecmp_mean_max_load": 2.597232818603503,
+      "p_any_link_ge2_flows": 0.9975967407226562,
+      "qp4_mean_eta": 0.5830668789765521,
+      "qp16_mean_eta": 0.737252451448648,
+      "spray_mean_eta_mc": 0.9889429746523282,
+      "spray_p01_eta_mc": 0.9782076541883098,
+      "ecmp_uplink2x_mean_eta": 0.8175846497217828
+    },
+    "N=K=16": {
+      "ecmp_mean_eta": 0.3445333604737917,
+      "ecmp_p01_eta": 0.2,
+      "ecmp_mean_max_load": 3.0782467973143133,
+      "p_any_link_ge2_flows": 0.9999988657732874,
+      "qp4_mean_eta": 0.5193024491444983,
+      "qp16_mean_eta": 0.6884290880630188,
+      "spray_mean_eta_mc": 0.9863916669359726,
+      "spray_p01_eta_mc": 0.9761677788369876,
+      "ecmp_uplink2x_mean_eta": 0.6890655867208708
+    },
+    "N=K=32": {
+      "ecmp_mean_eta": 0.29522384398264745,
+      "ecmp_p01_eta": 0.16666666666666666,
+      "ecmp_mean_max_load": 3.5329409933050258,
+      "p_any_link_ge2_flows": 0.9999999999998199,
+      "qp4_mean_eta": 0.4711904597476433,
+      "qp16_mean_eta": 0.6491600674896761,
+      "spray_mean_eta_mc": 0.9840417333332573,
+      "spray_p01_eta_mc": 0.9741937363917271,
+      "ecmp_uplink2x_mean_eta": 0.5904476879651148
+    },
+    "N=K=64": {
+      "ecmp_mean_eta": 0.2619785666651054,
+      "ecmp_p01_eta": 0.16666666666666666,
+      "ecmp_mean_max_load": 3.9577368640726394,
+      "p_any_link_ge2_flows": 1.0,
+      "qp4_mean_eta": 0.4335499065734826,
+      "qp16_mean_eta": 0.6167030688702332,
+      "spray_mean_eta_mc": 0.9819809726915805,
+      "spray_p01_eta_mc": 0.9726899948748345,
+      "ecmp_uplink2x_mean_eta": 0.5239571333302108
+    },
+    "N=K=128": {
+      "ecmp_mean_eta": 0.23478526008159803,
+      "ecmp_p01_eta": 0.16666666666666666,
+      "ecmp_mean_max_load": 4.37873160963882,
+      "p_any_link_ge2_flows": 1.0,
+      "qp4_mean_eta": 0.4032016866429585,
+      "qp16_mean_eta": 0.5892598122228028,
+      "spray_mean_eta_mc": 0.9801005509369879,
+      "spray_p01_eta_mc": 0.9710757639765366,
+      "ecmp_uplink2x_mean_eta": 0.46957052016319606
+    }
+  },
+  "m_sweep": {
+    "r=1": {
+      "1": {
+        "mean_eta": 0.3445333604737917,
+        "p01_eta": 0.2
+      },
+      "2": {
+        "mean_eta": 0.4290308276648991,
+        "p01_eta": 0.25
+      },
+      "4": {
+        "mean_eta": 0.5193024491444983,
+        "p01_eta": 0.36363636363636365
+      },
+      "8": {
+        "mean_eta": 0.6074146694060216,
+        "p01_eta": 0.4444444444444444
+      },
+      "16": {
+        "mean_eta": 0.6884290880630188,
+        "p01_eta": 0.5333333333333333
+      },
+      "32": {
+        "mean_eta": 0.7588816056745418,
+        "p01_eta": 0.6274509803921569
+      },
+      "64": {
+        "mean_eta": 0.8173229430203646,
+        "p01_eta": 0.7111111111111111
+      },
+      "128": {
+        "mean_eta": 0.8639587591721472,
+        "p01_eta": 0.7757575757575758
+      },
+      "256": {
+        "mean_eta": 0.9000457395566774,
+        "p01_eta": 0.8338762214983714
+      },
+      "1024": {
+        "mean_eta": 0.9476115923430911,
+        "p01_eta": 0.9102222222222223
+      },
+      "4096": {
+        "mean_eta": 0.9730958195405716,
+        "p01_eta": 0.9536670547147846
+      },
+      "16384": {
+        "mean_eta": 0.9863836688701102,
+        "p01_eta": 0.9762841139315934
+      }
+    },
+    "r=2": {
+      "1": {
+        "mean_eta": 0.6890655867208708,
+        "p01_eta": 0.4
+      },
+      "2": {
+        "mean_eta": 0.8483592884737903,
+        "p01_eta": 0.5
+      },
+      "4": {
+        "mean_eta": 0.9592942157822643,
+        "p01_eta": 0.7272727272727273
+      },
+      "8": {
+        "mean_eta": 0.9961919678688059,
+        "p01_eta": 0.8888888888888888
+      },
+      "16": {
+        "mean_eta": 0.999942939505331,
+        "p01_eta": 1.0
+      },
+      "32": {
+        "mean_eta": 0.9999999727500525,
+        "p01_eta": 1.0
+      },
+      "64": {
+        "mean_eta": 0.9999999999999641,
+        "p01_eta": 1.0
+      },
+      "128": {
+        "mean_eta": 1.0,
+        "p01_eta": 1.0
+      },
+      "256": {
+        "mean_eta": 1.0,
+        "p01_eta": 1.0
+      },
+      "1024": {
+        "mean_eta": 1.0,
+        "p01_eta": 1.0
+      },
+      "4096": {
+        "mean_eta": 1.0,
+        "p01_eta": 1.0
+      },
+      "16384": {
+        "mean_eta": 1.0,
+        "p01_eta": 1.0
+      }
+    }
+  },
+  "double_capacity_N16": {
+    "m=1": {
+      "baseline_K=N_r=1": 0.3445333604737917,
+      "2x_links_K=2N_r=1": 0.44185942381178084,
+      "2x_speed_K=N_r=2": 0.6890655867208708
+    },
+    "m=4": {
+      "baseline_K=N_r=1": 0.5193024491444983,
+      "2x_links_K=2N_r=1": 0.7605099549939369,
+      "2x_speed_K=N_r=2": 0.9592942157822643
+    },
+    "m=16": {
+      "baseline_K=N_r=1": 0.6884290880630188,
+      "2x_links_K=2N_r=1": 0.9909115776414055,
+      "2x_speed_K=N_r=2": 0.999942939505331
+    },
+    "N": 16
+  },
+  "bond_e1": {
+    "random_5tuple_hash_16flows_2links_mean_eta": 0.8490774426718031,
+    "random_5tuple_hash_16flows_2links_p01_eta": 0.6153846153846154,
+    "layer2+3_hash_same_host_pair_eta": 0.5,
+    "e1_measured_GBps": {
+      "1_tcp_conn": 2.9,
+      "16_tcp_conn": 1.73
+    }
+  },
+  "runtime_s": 2.4
+}
